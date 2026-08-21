@@ -1,0 +1,29 @@
+UPLOAD THIS TO GITHUB IN 5 MINUTES (Windows, no terminal)
+
+Step 1: Go to github.com and log in
+
+Step 2: Click the + icon (top right) -> "New repository"
+
+Step 3: Fill in:
+  - Repository name: "ai-coach-bot" (can be anything)
+  - Description: "My fitness tracker bot" (optional)
+  - Public (select this)
+  - Leave everything else blank
+  - Click "Create repository"
+
+Step 4: You'll see a page that says "Quick setup — if you've done this kind of thing before"
+  - Look for the big green button that says "<> Code" 
+  - Click it
+  - Look for "Uploading an existing file?" 
+  - Click "uploading an existing file" (it's a link)
+
+Step 5: DRAG AND DROP all the files from your Downloads/ai-coach-bot folder
+  (the .py files, requirements.txt, README.md, Procfile, .gitignore)
+  - Drag them into that upload box on GitHub
+  - GitHub will show a checkmark when each file is uploaded
+  - At the bottom, in the "Commit changes" box, just type: "Initial commit"
+  - Click "Commit changes"
+
+DONE! Your code is now on GitHub.
+
+Next: Go to render.com, sign in with your GitHub account, and it'll find this repo automatically.

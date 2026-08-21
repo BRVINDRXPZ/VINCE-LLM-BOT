@@ -1,0 +1,62 @@
+DEPLOY TO RENDER IN 5 MINUTES (free tier, runs 24/7)
+
+Step 1: Go to render.com -> Sign up -> "Continue with GitHub"
+  (Use the GitHub account where you just uploaded your code)
+  - It'll ask for permission to access your repos - click "Authorize"
+
+Step 2: On the Render dashboard, click the blue "+ New" button -> "Web Service"
+
+Step 3: Render will show a list of your GitHub repos
+  - Find "ai-coach-bot" and click "Connect" next to it
+  
+Step 4: Fill in the form:
+  - Name: "ai-coach-bot" (or whatever)
+  - Region: "us-east" (doesn't matter)
+  - Runtime: "Python 3" (should auto-select)
+  - Build command: leave blank
+  - Start command: leave blank (it'll auto-detect from Procfile)
+
+Step 5: Scroll down to "Environment" and add your secrets:
+  - Click "Add Environment Variable" for each one:
+    
+    Key: TELEGRAM_BOT_TOKEN
+    Value: 8096...(your actual token)
+    
+    Key: TELEGRAM_CHAT_ID
+    Value: 12345679 (your actual chat ID)
+    
+    Key: DATABASE_URL
+    Value: postgresql://postgres:...@... (your Supabase connection string)
+    
+    Key: ANTHROPIC_API_KEY
+    Value: sk-ant-... (your actual Anthropic key)
+    
+    Key: COACH_HOUR
+    Value: 21
+    
+    Key: COACH_TIMEZONE
+    Value: America/Chicago
+    
+    Key: PROTEIN_G_PER_LB
+    Value: 0.8
+
+Step 6: Scroll to the bottom and click "Create Web Service"
+  - Render will start building (takes 2-3 min)
+  - Wait for it to say "Live" (green indicator)
+  - Copy the URL it gives you (like https://ai-coach-bot-abc123.onrender.com)
+
+Step 7: Register that URL with Telegram (one-time, copy/paste into browser):
+  Replace YOUR_TOKEN with your actual bot token, and YOUR_URL with the Render URL:
+  
+  https://api.telegram.org/botYOUR_TOKEN/setWebhook?url=YOUR_URL/webhook/telegram
+
+  Example (but use YOUR values):
+  https://api.telegram.org/bot8096940385:AAF5K...jF3Ht/setWebhook?url=https://ai-coach-bot-abc123.onrender.com/webhook/telegram
+
+  Just paste that into your browser's address bar and hit Enter.
+  You should see: {"ok":true,"result":true}
+
+DONE! Your bot is now live 24/7 on Render.
+
+Text your Telegram bot and it should reply "Saved! Foods: 0" or similar.
+Every night at 9pm (21:00 Chicago time), you'll get coach messages.
